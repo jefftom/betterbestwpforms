@@ -1,0 +1,453 @@
+/**
+ * WP BetterForms Frontend Styles
+ * Lightweight, optimized for performance (<10KB minified)
+ * Uses CSS custom properties for easy theming
+ */
+
+/* CSS Variables for easy customization */
+:root {
+    --wpbf-primary: #2271b1;
+    --wpbf-success: #00a32a;
+    --wpbf-error: #d63638;
+    --wpbf-warning: #f0b849;
+    --wpbf-border: #dcdcde;
+    --wpbf-background: #ffffff;
+    --wpbf-text: #2c3338;
+    --wpbf-text-light: #646970;
+    --wpbf-focus: #2271b1;
+    --wpbf-radius: 4px;
+    --wpbf-spacing: 1rem;
+    --wpbf-transition: 0.2s ease;
+}
+
+/* Base Form Styles */
+.wpbf-form {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--wpbf-text);
+}
+
+.wpbf-form *,
+.wpbf-form *::before,
+.wpbf-form *::after {
+    box-sizing: border-box;
+}
+
+/* Field Wrapper */
+.wpbf-field-wrap {
+    margin-bottom: var(--wpbf-spacing);
+    position: relative;
+}
+
+.wpbf-field-wrap:last-child {
+    margin-bottom: 0;
+}
+
+/* Labels */
+.wpbf-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: var(--wpbf-text);
+}
+
+.wpbf-label .wpbf-required {
+    color: var(--wpbf-error);
+    margin-left: 0.25rem;
+}
+
+/* Input Fields */
+.wpbf-field {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--wpbf-text);
+    background-color: var(--wpbf-background);
+    border: 1px solid var(--wpbf-border);
+    border-radius: var(--wpbf-radius);
+    transition: border-color var(--wpbf-transition), box-shadow var(--wpbf-transition);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.wpbf-field:focus {
+    outline: none;
+    border-color: var(--wpbf-focus);
+    box-shadow: 0 0 0 1px var(--wpbf-focus);
+}
+
+.wpbf-field:disabled {
+    background-color: #f6f7f7;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Textarea */
+textarea.wpbf-field {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Select */
+select.wpbf-field {
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3e%3cpath fill='%23646970' d='M6 9L1 4h10z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 12px;
+}
+
+/* Checkboxes and Radios */
+.wpbf-checkbox-wrap,
+.wpbf-radio-wrap {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.wpbf-checkbox,
+.wpbf-radio {
+    width: 1rem;
+    height: 1rem;
+    margin: 0 0.5rem 0 0;
+    flex-shrink: 0;
+}
+
+.wpbf-checkbox-label,
+.wpbf-radio-label {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Field Description */
+.wpbf-field-description {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 12px;
+    color: var(--wpbf-text-light);
+}
+
+/* Error States */
+.wpbf-field.wpbf-error {
+    border-color: var(--wpbf-error);
+}
+
+.wpbf-field.wpbf-error:focus {
+    box-shadow: 0 0 0 1px var(--wpbf-error);
+}
+
+.wpbf-field-error {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 12px;
+    color: var(--wpbf-error);
+}
+
+/* Form Messages */
+.wpbf-form-error,
+.wpbf-form-success {
+    padding: 0.75rem 1rem;
+    margin-bottom: var(--wpbf-spacing);
+    border-radius: var(--wpbf-radius);
+    font-size: 14px;
+}
+
+.wpbf-form-error {
+    background-color: #fcf0f1;
+    border-left: 4px solid var(--wpbf-error);
+    color: var(--wpbf-error);
+}
+
+.wpbf-form-success {
+    background-color: #edfaef;
+    border-left: 4px solid var(--wpbf-success);
+    color: var(--wpbf-success);
+}
+
+/* Confirmation Message */
+.wpbf-confirmation {
+    padding: 1.5rem;
+    background-color: #f0f6fc;
+    border: 1px solid var(--wpbf-border);
+    border-radius: var(--wpbf-radius);
+    text-align: center;
+}
+
+/* Submit Button */
+.wpbf-submit {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #ffffff;
+    background-color: var(--wpbf-primary);
+    border: 1px solid var(--wpbf-primary);
+    border-radius: var(--wpbf-radius);
+    cursor: pointer;
+    transition: background-color var(--wpbf-transition), transform var(--wpbf-transition);
+    text-decoration: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.wpbf-submit:hover {
+    background-color: #135e96;
+    border-color: #135e96;
+}
+
+.wpbf-submit:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--wpbf-primary);
+}
+
+.wpbf-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Loading State */
+.wpbf-form.wpbf-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.wpbf-form.wpbf-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 1;
+}
+
+.wpbf-loading .wpbf-submit::after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: wpbf-spin 0.8s linear infinite;
+}
+
+@keyframes wpbf-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Multi-Step Forms */
+.wpbf-multi-step .wpbf-step {
+    display: none;
+}
+
+.wpbf-multi-step .wpbf-step.wpbf-active {
+    display: block;
+}
+
+/* Progress Bar */
+.wpbf-progress-bar {
+    margin-bottom: 1.5rem;
+}
+
+.wpbf-progress {
+    height: 4px;
+    background-color: var(--wpbf-primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.wpbf-step-indicators {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.wpbf-step-indicator {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background-color: #f0f0f1;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color var(--wpbf-transition);
+}
+
+.wpbf-step-indicator.active {
+    background-color: var(--wpbf-primary);
+    color: #ffffff;
+}
+
+.wpbf-step-indicator.current {
+    box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.2);
+}
+
+/* Navigation Buttons */
+.wpbf-step-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+}
+
+.wpbf-prev-step,
+.wpbf-next-step {
+    padding: 0.5rem 1rem;
+    background-color: #f0f0f1;
+    border: 1px solid var(--wpbf-border);
+    border-radius: var(--wpbf-radius);
+    cursor: pointer;
+    transition: background-color var(--wpbf-transition);
+}
+
+.wpbf-prev-step:hover,
+.wpbf-next-step:hover {
+    background-color: #dcdcde;
+}
+
+/* File Upload */
+.wpbf-file-wrap {
+    position: relative;
+}
+
+.wpbf-file-preview {
+    margin-top: 0.5rem;
+    max-width: 200px;
+}
+
+.wpbf-file-preview img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--wpbf-border);
+    border-radius: var(--wpbf-radius);
+}
+
+/* Grid Layouts */
+.wpbf-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -0.5rem;
+}
+
+.wpbf-col {
+    flex: 1;
+    padding: 0 0.5rem;
+    min-width: 0;
+}
+
+.wpbf-col-half {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.wpbf-col-third {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+}
+
+.wpbf-col-quarter {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .wpbf-col-half,
+    .wpbf-col-third,
+    .wpbf-col-quarter {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .wpbf-step-navigation {
+        flex-direction: column;
+    }
+    
+    .wpbf-prev-step,
+    .wpbf-next-step {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Accessibility */
+.wpbf-screen-reader-text {
+    position: absolute !important;
+    clip: rect(1px, 1px, 1px, 1px);
+    padding: 0 !important;
+    border: 0 !important;
+    height: 1px !important;
+    width: 1px !important;
+    overflow: hidden;
+}
+
+/* Print Styles */
+@media print {
+    .wpbf-submit,
+    .wpbf-prev-step,
+    .wpbf-next-step,
+    .wpbf-progress-bar {
+        display: none;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .wpbf-form {
+        --wpbf-background: #1e1e1e;
+        --wpbf-text: #e0e0e0;
+        --wpbf-border: #404040;
+        --wpbf-text-light: #a0a0a0;
+    }
+}
+
+/* Inline Form Layout */
+.wpbf-form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.wpbf-form-inline .wpbf-field-wrap {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.wpbf-form-inline .wpbf-submit {
+    flex-shrink: 0;
+}
+
+/* Honeypot Field (Anti-spam) */
+.wpbf-hp {
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Custom Styling Hooks */
+.wpbf-style-modern .wpbf-field {
+    border: none;
+    border-bottom: 2px solid var(--wpbf-border);
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.wpbf-style-modern .wpbf-field:focus {
+    border-bottom-color: var(--wpbf-primary);
+    box-shadow: none;
+}
+
+.wpbf-style-rounded .wpbf-field,
+.wpbf-style-rounded .wpbf-submit {
+    border-radius: 25px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
